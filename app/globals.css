@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --luxury-espresso: #120E0B;
+  --luxury-coffee: #1C1612;
+  --luxury-gold: #C8A27B;
+  --luxury-latte: #D9C3B0;
+  --luxury-linen: #F5EFE6;
+  --luxury-sand: #BCA896;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--luxury-linen);
+    color: var(--luxury-espresso);
+  }
+
+  body {
+    background-color: var(--luxury-linen);
+    color: var(--luxury-coffee);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--luxury-espresso);
+    font-family: var(--font-serif), Georgia, serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[#F5EFE6]/70 backdrop-blur-xl border border-[#C8A27B]/25 shadow-[0_8px_32px_rgba(18,14,11,0.08)] rounded-2xl transition-all duration-300;
+  }
+
+  .glass-card-interactive {
+    @apply glass-card hover:-translate-y-1 hover:border-[#C8A27B]/70 hover:shadow-[0_12px_35px_rgba(200,162,123,0.22)];
+  }
+
+  .glass-nav {
+    @apply bg-[#F5EFE6]/80 backdrop-blur-lg border-b border-[#C8A27B]/20;
+  }
+
+  .glass-mobile-bar {
+    @apply bg-[#F5EFE6]/85 backdrop-blur-lg border-t border-[#C8A27B]/20;
+  }
+
+  .script-accent {
+    @apply font-script text-3xl sm:text-4xl leading-none text-[#C8A27B] tracking-normal font-normal;
+  }
+
+  .nav-link-slide {
+    @apply relative inline-flex items-center px-3.5 py-2 text-sm font-medium text-[#1C1612] transition-colors duration-300 hover:text-[#120E0B] after:absolute after:bottom-1 after:left-3.5 after:right-3.5 after:h-[1.5px] after:origin-left after:scale-x-0 after:bg-[#C8A27B] after:transition-transform after:duration-300 after:ease-out hover:after:scale-x-100;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-[#C8A27B] px-6 py-3 text-sm font-semibold text-[#120E0B] shadow-[0_8px_24px_rgba(200,162,123,0.28)] transition-all duration-300 hover:bg-[#D9C3B0] hover:shadow-[0_12px_30px_rgba(200,162,123,0.38)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A27B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5EFE6];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-[#C8A27B]/40 bg-[#F5EFE6]/75 px-6 py-3 text-sm font-semibold text-[#120E0B] backdrop-blur-md transition-all duration-300 hover:border-[#C8A27B] hover:bg-[#D9C3B0]/45 hover:shadow-[0_10px_25px_rgba(200,162,123,0.18)] active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A27B] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F5EFE6];
+  }
+}
